@@ -1,0 +1,5 @@
+name = "thesis_audit"
+defaultTargets = ["ThesisAudit"]
+
+[[lean_lib]]
+name = "ThesisAudit"
