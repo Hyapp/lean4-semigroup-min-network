@@ -4,7 +4,7 @@
 
 **[主定理](ThesisAudit/MainTheorem.lean) · [验证入口](Verify.lean) · [勘误](ERRATA.md) · [逐项对照表](Coverage.md)**
 
-This repository proves the min-network theorem for weakly type A semigroups satisfying the congruence condition. It uses the mixed Green relations $\mathcal L^*$ and $\widetilde{\mathcal R}$. The proof applies to the precise definitions below, not to every statement in the original thesis. See [errata](ERRATA.md) for corrected quantifiers, alternative proofs and counterexamples.
+This repository proves the min-network theorem for weakly type A semigroups satisfying the congruence condition. It uses the mixed Green relations $`\mathcal{L}^{\ast}`$ and $`\widetilde{\mathcal{R}}`$. The proof applies to the precise definitions below, not to every statement in the original thesis. See [errata](ERRATA.md) for corrected quantifiers, alternative proofs and counterexamples.
 
 ## 独立复核 / Reproduce
 
@@ -21,33 +21,37 @@ lake env lean Verify.lean
 
 ## 定理陈述
 
-设 $S$ 为半群，幂等元两两交换，每个 $\mathcal L^*$ 类和 $\widetilde{\mathcal R}$ 类都有幂等元，且 $\widetilde{\mathcal R}$ 左相容。以 $a^*,a^+$ 分别记相应幂等元。对每个幂等元 $e$，要求
+设 $`S`$ 为半群，幂等元两两交换，每个 $`\mathcal{L}^{\ast}`$ 类和 $`\widetilde{\mathcal{R}}`$ 类都有幂等元，且 $`\widetilde{\mathcal{R}}`$ 左相容。以 $`a^{\ast},a^{+}`$ 分别记相应幂等元。对每个幂等元 $`e`$，要求
 
-$$ea=a(ea)^*,\qquad ae=(ae)^+a.$$
+```math
+ea=a(ea)^{\ast},\qquad ae=(ae)^{+}a.
+```
 
-好同余指自然商映射保持上述两种广义格林关系。按关系包含排序，$t$ 和 $k$ 分别取同迹、同核的最小好同余；迹是同余在幂等元集上的限制，核是与某个幂等元同余的元素集。
+好同余指自然商映射保持上述两种广义格林关系。按关系包含排序，$`t`$ 和 $`k`$ 分别取同迹、同核的最小好同余；迹是同余在幂等元集上的限制，核是与某个幂等元同余的元素集。
 
-从泛同余 $\omega$ 出发，定义
+从泛同余 $`\omega`$ 出发，定义
 
-$$\alpha_0=\beta_0=\omega,\qquad \alpha_{n+1}=(\beta_n)_t,\qquad \beta_{n+1}=(\alpha_n)_k.$$
+```math
+\alpha_0=\beta_0=\omega,\qquad \alpha_{n+1}=(\beta_n)_t,\qquad \beta_{n+1}=(\alpha_n)_k.
+```
 
-对任意 $n\ge0$，两序列均由好 $P$-同余组成，且
+对任意 $`n\ge0`$，两序列均由好 $`P`$-同余组成，且
 
-- $\alpha_{n+1}\subseteq\beta_n$，二者同迹；$\beta_{n+1}\subseteq\alpha_n$，二者同核。
-- 对每个固定正整数 $r$，$\beta_{n+2}$ 是与 $\beta_n$ 相联系的最小好 $Q_r$-同余，因此也是最小好 $Q$-同余。
-- $\alpha_{n+3}$ 是与 $\beta_n$ 相联系的最小好 $R$-同余。这里 $R$ 要求所有正指数同时成立。
+- $`\alpha_{n+1}\subseteq\beta_n`$，二者同迹；$`\beta_{n+1}\subseteq\alpha_n`$，二者同核。
+- 对每个固定正整数 $`r`$，$`\beta_{n+2}`$ 是与 $`\beta_n`$ 相联系的最小好 $`Q_r`$-同余，因此也是最小好 $`Q`$-同余。
+- $`\alpha_{n+3}`$ 是与 $`\beta_n`$ 相联系的最小好 $`R`$-同余。这里 $`R`$ 要求所有正指数同时成立。
 
-这里的包含不要求严格。一般起点可取任意好 $P$-同余，见 [MinNetwork.lean](ThesisAudit/MinNetwork.lean) 中的 `levels`、`edges`、`network_Q` 和 `network_R`。
+这里的包含不要求严格。一般起点可取任意好 $`P`$-同余，见 [MinNetwork.lean](ThesisAudit/MinNetwork.lean) 中的 `levels`、`edges`、`network_Q` 和 `network_R`。
 
 ### 符号与代码
 
-对 $r\ge1$、$x,y\in S$，令 $\gamma$ 为参照同余，$\rho$ 为待检验同余。
+对 $`r\ge1`$、$`x,y\in S`$，令 $`\gamma`$ 为参照同余，$`\rho`$ 为待检验同余。
 
 | 条件 | 数学含义 | Lean 定义 |
 |---|---|---|
-| $P$ | 对所有 $r,y$，若 $y^{r+1}\rho y^r$，则 $y^2\rho y$ | [AllP](ThesisAudit/KernelPower.lean) |
-| $Q_r$ | 若 $xy^{r+1}\rho xy^r$ 且 $x\gamma y$，则 $y^2\rho y$ | [Qn](ThesisAudit/QCondition.lean) |
-| $R_r$ | 同上前提，结论为对每个幂等元 $e$ 有 $ey\rho ye$ | [Rn](ThesisAudit/QuotientK.lean) |
+| $`P`$ | 对所有 $`r,y`$，若 $`y^{r+1}\rho y^r`$，则 $`y^2\rho y`$ | [AllP](ThesisAudit/KernelPower.lean) |
+| $`Q_r`$ | 若 $`xy^{r+1}\rho xy^r`$ 且 $`x\gamma y`$，则 $`y^2\rho y`$ | [Qn](ThesisAudit/QCondition.lean) |
+| $`R_r`$ | 同上前提，结论为对每个幂等元 $`e`$ 有 $`ey\rho ye`$ | [Rn](ThesisAudit/QuotientK.lean) |
 
 代码用 `j` 表示正指数 `j+1`，避免假定半群有幺元。注意 `Qn γ ρ j` 与 `Rn ρ γ j` 的参数顺序不同。好性是独立条件，不能从 `AllP` 自动推出。
 
